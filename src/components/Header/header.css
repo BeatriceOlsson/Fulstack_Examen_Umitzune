@@ -1,0 +1,108 @@
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+.header-image {
+    width: 100px;
+    height: auto;
+    margin: 0 1rem;
+}
+
+nav {
+    width: 100%;
+}
+.navigation-wrap {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+}
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+nav li {
+    padding: 0 1.5rem 0 1.5rem;
+}
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+nav img {
+    width: 2.4rem;
+    height: auto;
+    display: block;
+}
+.shoping-cart-button {
+    background-color: transparent;
+    padding: 0rem;
+    margin: 0rem;
+    border: 0;
+    cursor: pointer;
+    position: relative;
+}
+.cart-counter {
+    color: var(--text-color);
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    font-size: 0.8rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--detail-color);
+    padding: 3px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nav-produckt {
+    position: relative;
+}
+.dropdown-button {
+    background: transparent;
+    border: 0rem;
+    padding: 0rem;
+    font-family: inherit;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    display: inherit;
+}
+.droppDown-meny {
+    position: absolute;
+    left: 2.5rem;
+    background: var(--primary-color);
+    border-radius: 5%;
+    padding: 0.5rem 0 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 10;
+}
+.droppDown-meny a {
+    font-size: 1rem;
+    font-weight: 400;
+}
+.nave-arow {
+    width: 1rem;
+    height: auto;
+    padding: 0rem;
+    border: 0rem;
+    position: absolute;
+    top: -0.5rem;
+    right: 1rem;
+}
