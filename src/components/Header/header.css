@@ -29,7 +29,7 @@ nav ul {
     padding: 0;
 }
 nav li {
-    padding: 0 1.5rem 0 1.5rem;
+    padding: 0 2rem 0 2rem;
 }
 nav a {
     color: var(--text-color);
@@ -82,7 +82,7 @@ nav img {
     position: relative;
     display: inherit;
 }
-.droppDown-meny {
+.droppDown-meny-desk {
     position: absolute;
     left: 2.5rem;
     background: var(--primary-color);
@@ -93,7 +93,10 @@ nav img {
     gap: 0.5rem;
     z-index: 10;
 }
-.droppDown-meny a {
+.droppDown-meny-desk li {
+    padding:0 0.7rem 0 0.7rem;
+}
+.droppDown-meny-desk a {
     font-size: 1rem;
     font-weight: 400;
 }

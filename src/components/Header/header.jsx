@@ -1,12 +1,16 @@
 import { useState } from "react";
 import "./header.css";
+import useCategoryFetch from "../../Hooks/useCategoryFetch";
 
 function Header() {
   const [droppDown, setDroppDown] = useState(false);
-  const itemInCart = 9;
+  const { categorys, error } = useCategoryFetch();
+  const itemInCart = 1;
   const openClowsDrop = () => {
     setDroppDown(!droppDown);
   };
+
+  if (error) return <p>Fel uppstog vid ladning</p>;
 
   return (
     <header>
@@ -25,7 +29,7 @@ function Header() {
             </li>
             <li className="nav-produckt">
               <button className="dropdown-button" onClick={openClowsDrop}>
-                Produkter
+                Kategori
               </button>
               {droppDown === false ? (
                 <img
@@ -40,17 +44,14 @@ function Header() {
                   alt="back upp of produckt"
                 />
               )}
+              {/*Slice skall tas bort när riktig data hämtas */}
               {droppDown && (
-                <ul className="droppDown-meny">
-                  <li>
-                    <a href="">Keachain</a>
-                  </li>
-                  <li>
-                    <a href="">Resin</a>
-                  </li>
-                  <li>
-                    <a href="">Prints</a>
-                  </li>
+                <ul className="droppDown-meny-desk">
+                  {categorys.slice(0, 10).map((kat) => (
+                    <li key={kat}>
+                      <a href="{`/category/${kat}´}">{kat}</a>
+                    </li>
+                  ))}
                 </ul>
               )}
             </li>
