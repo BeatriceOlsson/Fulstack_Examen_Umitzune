@@ -3,7 +3,7 @@ header {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
+    gap: 1rem;
 }
 .header-image {
     width: 100px;
@@ -80,7 +80,10 @@ nav img {
     font-weight: 600;
     cursor: pointer;
     position: relative;
-    display: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
 }
 .droppDown-meny-desk {
     position: absolute;
@@ -97,7 +100,7 @@ nav img {
     padding:0 0.7rem 0 0.7rem;
 }
 .droppDown-meny-desk a {
-    font-size: 1rem;
+    font-size: 1.3rem;
     font-weight: 400;
 }
 .nave-arow {
@@ -107,5 +110,87 @@ nav img {
     border: 0rem;
     position: absolute;
     top: -0.5rem;
-    right: 1rem;
+    right: -0.9rem;
+}
+
+/*Ekel lösning som inte kräver hook, kolla med lärare om ok eller om skall skappa funtion med hook?*/
+@media (max-width: 647px) {
+    .navigation-wrap {display: none;}
+    .mobile-nav-wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        align-items: flex-start;
+        position: relative;
+    }
+    .mobile-hamburger {
+        background-color: transparent;
+        cursor: pointer;
+        border: 0cap;
+        padding:0 1.5rem 0 1.5rem;
+    }
+    .mobile-hamburger img {
+        width: 2.4rem;
+        height: auto;
+        display: block;
+    }
+
+    .mobile-nav-popup-mobile {
+        display: block;
+        position: fixed;
+        top: 0%;
+        left: 0%;
+        width: 100%;
+        height: 100dvh;
+        background-image: linear-gradient(var(--primary-color), var(--secondary-color));
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 100;
+    }
+    .mobile-nav-popup-mobile > ul {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin: 0%;
+        padding: 0%;
+    }
+    .droppDown-meny-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0%;
+        padding: 0%;
+        margin: 0%;
+    }
+    .droppDown-meny-mobile a {
+        font-size: 1.3rem;
+        font-weight: 400;
+    }
+    .mobile-nav-popup-mobile > ul > li:first-child {
+        margin-top: 2rem;
+    }
+    .mobile-nav-popup-mobile.is-open {
+        transform: translateX(0);
+    }
+    .bottom-clows-meny {
+        position: absolute;
+        border: 0;
+        background-color: transparent;
+        left: 85%;
+        top: 3%;
+    }
+
+    .shoping-cart-button {
+        padding: 0 2rem  0 0;
+        position: relative;
+    }
+    .cart-counter {
+        right: 1.5rem;
+    }
+
+}
+@media (min-width: 648px) {
+    .navigation-wrap {display: flex;}
+    .mobile-nav-wrap {display: none;}
 }
