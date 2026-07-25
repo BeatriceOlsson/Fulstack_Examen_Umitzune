@@ -1,17 +1,16 @@
 import { useState } from "react";
 import "./header.css";
 import useCategoryFetch from "../../Hooks/useCategoryFetch";
+import useDropDown from "../../Hooks/useDropDown";
 
 function Header() {
-  const [droppDown, setDroppDown] = useState(false);
+  const { dropDown, desktopRef, mobileRef, openClows, closeDropDown } =
+    useDropDown();
   const { categorys, error } = useCategoryFetch();
   const [mobileMenyOpen, setMobileMenyOpen] = useState(false);
 
   const itemInCart = 1;
 
-  const openClowsDrop = () => {
-    setDroppDown(!droppDown);
-  };
   const openClowsMobileMeny = () => {
     setMobileMenyOpen(!mobileMenyOpen);
   };
@@ -28,15 +27,15 @@ function Header() {
         />
       </div>
       <nav>
-        <div className="navigation-wrap">
+        <div className="navigation-wrap" ref={desktopRef}>
           <ul>
             <li>
               <a href="/">Hem</a>
             </li>
             <li className="nav-produckt">
-              <button className="dropdown-button" onClick={openClowsDrop}>
+              <button className="dropdown-button" onClick={openClows}>
                 Kategori
-                {droppDown === false ? (
+                {dropDown === false ? (
                   <img
                     className="nave-arow"
                     src="/src/assets/droppDown.png"
@@ -51,11 +50,13 @@ function Header() {
                 )}
               </button>
               {/*Slice skall tas bort när riktig data hämtas */}
-              {droppDown && (
+              {dropDown && (
                 <ul className="droppDown-meny-desk">
                   {categorys.slice(0, 10).map((kat) => (
                     <li key={kat}>
-                      <a href="{`/category/${kat}´}">{kat}</a>
+                      <a href="{`/category/${kat}´}" onClick={closeDropDown}>
+                        {kat}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -87,7 +88,7 @@ function Header() {
         </div>
 
         {/*Meny för mobile */}
-        <div className="mobile-nav-wrap">
+        <div className="mobile-nav-wrap" ref={mobileRef}>
           <button className="mobile-hamburger" onClick={openClowsMobileMeny}>
             <img src="/src/assets/hamburger.png" alt="" />
           </button>
@@ -99,9 +100,9 @@ function Header() {
                 <a href="/">Hem</a>
               </li>
               <li className="nav-produckt">
-                <button className="dropdown-button" onClick={openClowsDrop}>
+                <button className="dropdown-button" onClick={openClows}>
                   Kategori
-                  {droppDown === false ? (
+                  {dropDown === false ? (
                     <img
                       className="nave-arow"
                       src="/src/assets/droppDown.png"
@@ -116,11 +117,13 @@ function Header() {
                   )}
                 </button>
                 {/*Slice skall tas bort när riktig data hämtas */}
-                {droppDown && (
+                {dropDown && (
                   <ul className="droppDown-meny-mobile">
                     {categorys.slice(0, 10).map((kat) => (
                       <li key={kat}>
-                        <a href="{`/category/${kat}´}">{kat}</a>
+                        <a href="{`/category/${kat}´}" onClick={closeDropDown}>
+                          {kat}
+                        </a>
                       </li>
                     ))}
                   </ul>
