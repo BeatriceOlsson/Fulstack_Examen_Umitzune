@@ -177,13 +177,16 @@ nav img {
         position: absolute;
         border: 0;
         background-color: transparent;
-        left: 85%;
-        top: 3%;
+        left: 75%;
+        top: 1%;
+        padding: 1.5rem;
+        cursor: pointer;
     }
 
     .shoping-cart-button {
         padding: 0 2rem  0 0;
         position: relative;
+        cursor: pointer;
     }
     .cart-counter {
         right: 1.5rem;
