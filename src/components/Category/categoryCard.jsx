@@ -15,7 +15,6 @@ function CategoryCard({ limit = null }) {
 
   return (
     <div className="plasment-of-box">
-      {/* */}
       <div className="category-box">
         {categoryList.map((category) => (
           <li key={category.id} className="category-inner-box">
