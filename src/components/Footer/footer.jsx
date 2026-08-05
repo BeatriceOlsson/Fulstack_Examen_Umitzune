@@ -16,6 +16,9 @@ function Footer() {
             <li>
               <a href="/ommig">Om mig</a>
             </li>
+            <li>
+              <a href="/länkar">Länkar</a>
+            </li>
           </ul>
         </div>
 

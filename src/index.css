@@ -4,9 +4,9 @@
   --detail-color: rgb(222, 60, 60);
   --text-color: rgb(247, 179, 45);*/
   --primary-color: yellow;
-  --secondary-color: green;
+  --secondary-color: lightgreen;
   --detail-color: rgb(222, 60, 60);
-  --text-color: blue;
+  --text-color: black;
 
   @media (max-width: 1024px) {
     html {
