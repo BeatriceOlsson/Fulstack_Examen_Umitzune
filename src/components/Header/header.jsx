@@ -69,6 +69,9 @@ function Header() {
               <a href="/ommig">Om mig</a>
             </li>
             <li>
+              <a href="/länkar">Länkar</a>
+            </li>
+            <li>
               <button
                 className="shoping-cart-button"
                 onClick={() =>
@@ -134,6 +137,9 @@ function Header() {
               </li>
               <li>
                 <a href="/ommig">Om mig</a>
+              </li>
+              <li>
+                <a href="/länkar">Länkar</a>
               </li>
               <li>
                 <button

@@ -95,6 +95,7 @@ nav img {
     flex-direction: column;
     gap: 0.5rem;
     z-index: 10;
+    box-shadow: 3px 3px 5px;
 }
 .droppDown-meny-desk li {
     padding:0 0.7rem 0 0.7rem;
