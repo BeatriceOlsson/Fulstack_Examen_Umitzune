@@ -1,19 +1,21 @@
 import "./index.css";
 import "./App.css";
-import Footer from "./components/Footer/footer";
-import Header from "./components/Header/header";
-import CategoryCard from "./components/Category/categoryCard";
-import ProducktBox from "./components/ProducktBox/producktBox";
+import Footer from "./Components/Footer/footer";
+import Header from "./Components/Header/header";
+import Home from "./Pages/home";
+//import DebugViewport from "./Components/Dev/debugViewport";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
+      {/*<DebugViewport />*/}
       <Header />
-      <CategoryCard limit={6} />
-      <ProducktBox limit={6} />
-      <h1>Hej framtida utvecklare</h1>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
 

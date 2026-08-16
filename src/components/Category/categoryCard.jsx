@@ -17,9 +17,9 @@ function CategoryCard({ limit = null }) {
     <div className="plasment-of-box">
       <div className="category-box">
         {categoryList.map((category) => (
-          <li key={category.id} className="category-inner-box">
+          <li key={category} className="category-inner-box">
             {/*behöver rätta till med korekt bild när db är klart och categorier har börjats adera. */}
-            <img src="/src/assets/Flower-Keychains.jpg" alt="Category" />
+            <img src="/Flower-Keychains.jpg" alt="Category" />
             <h2>{category}</h2>
           </li>
         ))}

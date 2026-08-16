@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./footer.css";
 
 function Footer() {
@@ -8,16 +9,16 @@ function Footer() {
           <h2>Sidor</h2>
           <ul>
             <li>
-              <a href="/">Hem</a>
+              <Link to="/">Hem</Link>
             </li>
             <li>
-              <a href="/produkter">Produkter</a>
+              <Link href="/">Produkter</Link>
             </li>
             <li>
-              <a href="/ommig">Om mig</a>
+              <Link href="/">Om mig</Link>
             </li>
             <li>
-              <a href="/länkar">Länkar</a>
+              <Link href="/">Länkar</Link>
             </li>
           </ul>
         </div>
@@ -34,20 +35,22 @@ function Footer() {
           </ul>
         </div>
 
-        <img
-          src="/src/assets/dragon.png"
-          alt="Umi profilbild"
-          className="footer-image"
-        />
+        <Link to={`/`}>
+          <img
+            src="/dragon.png"
+            alt="Umi profilbild"
+            className="footer-image"
+          />
+        </Link>
 
         <div className="footer-social-section">
           <a
-            href="https://www.instagram.com/umidraws/"
+            href="https://www.instagram.com/umitzune/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <img
-              src="/src/assets/instagram.png"
+              src="/instagram.png"
               alt="Instagram"
               className="footer-social-image"
             />
@@ -57,11 +60,7 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
-              src="/src/assets/etsy.png"
-              alt="Etsy"
-              className="footer-social-image"
-            />
+            <img src="/etsy.png" alt="Etsy" className="footer-social-image" />
           </a>
         </div>
       </footer>
