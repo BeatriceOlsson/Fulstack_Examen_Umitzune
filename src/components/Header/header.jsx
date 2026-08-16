@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./header.css";
 import useCategoryFetch from "../../Hooks/useCategoryFetch";
 import useDropDown from "../../Hooks/useDropDown";
+import { Link } from "react-router-dom";
 
 function Header() {
   const { dropDown, desktopRef, mobileRef, openClows, closeDropDown } =
@@ -20,11 +21,13 @@ function Header() {
   return (
     <header>
       <div className="header-img">
-        <img
-          src="/src/assets/dragon.png"
-          alt="Umi profilbild"
-          className="header-image"
-        />
+        <Link to={`/`}>
+          <img
+            src="/dragon.png"
+            alt="Umi profilbild"
+            className="header-image"
+          />
+        </Link>
       </div>
       <nav>
         <div className="navigation-wrap" ref={desktopRef}>
@@ -38,13 +41,13 @@ function Header() {
                 {dropDown === false ? (
                   <img
                     className="nave-arow"
-                    src="/src/assets/droppDown.png"
+                    src="/droppDown.png"
                     alt="drop down of products"
                   />
                 ) : (
                   <img
                     className="nave-arow"
-                    src="/src/assets/backUpp.png"
+                    src="/backUpp.png"
                     alt="back upp of produckt"
                   />
                 )}
@@ -81,7 +84,7 @@ function Header() {
                   )
                 }
               >
-                <img src="/src/assets/shopping-cart.png" alt="" />
+                <img src="/shopping-cart.png" alt="" />
                 {itemInCart > 0 && (
                   <span className="cart-counter">{itemInCart}</span>
                 )}
@@ -93,7 +96,7 @@ function Header() {
         {/*Meny för mobile */}
         <div className="mobile-nav-wrap" ref={mobileRef}>
           <button className="mobile-hamburger" onClick={openClowsMobileMeny}>
-            <img src="/src/assets/hamburger.png" alt="" />
+            <img src="/hamburger.png" alt="" />
           </button>
           <div
             className={`mobile-nav-popup-mobile ${mobileMenyOpen ? "is-open" : ""}`}
@@ -108,13 +111,13 @@ function Header() {
                   {dropDown === false ? (
                     <img
                       className="nave-arow"
-                      src="/src/assets/droppDown.png"
+                      src="/droppDown.png"
                       alt="drop down of products"
                     />
                   ) : (
                     <img
                       className="nave-arow"
-                      src="/src/assets/backUpp.png"
+                      src="/backUpp.png"
                       alt="back upp of produckt"
                     />
                   )}
@@ -146,7 +149,7 @@ function Header() {
                   className="bottom-clows-meny"
                   onClick={openClowsMobileMeny}
                 >
-                  <img src="/src/assets/cross.png" alt="Clows meny" />
+                  <img src="/cross.png" alt="Clows meny" />
                 </button>
               </li>
             </ul>
@@ -161,7 +164,7 @@ function Header() {
               )
             }
           >
-            <img src="/src/assets/shopping-cart.png" alt="" />
+            <img src="/shopping-cart.png" alt="" />
             {itemInCart > 0 && (
               <span className="cart-counter">{itemInCart}</span>
             )}
