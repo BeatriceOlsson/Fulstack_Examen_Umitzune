@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import "./header.css";
 import useCategoryFetch from "../../Hooks/useCategoryFetch";
 import useDropDown from "../../Hooks/useDropDown";
 import { Link } from "react-router-dom";
+import { ShoppingCartContext } from "../../Context/shopingCartContext";
 
 function Header() {
   const { dropDown, desktopRef, mobileRef, openClows, closeDropDown } =
     useDropDown();
+  const { totalItem } = useContext(ShoppingCartContext);
   const { categorys, error } = useCategoryFetch();
   const [mobileMenyOpen, setMobileMenyOpen] = useState(false);
-
-  const itemInCart = 1;
 
   const openClowsMobileMeny = () => {
     setMobileMenyOpen(!mobileMenyOpen);
@@ -80,13 +80,13 @@ function Header() {
                 onClick={() =>
                   console.log(
                     "Test för att kolla funtion samt antal produkter: " +
-                      itemInCart,
+                      alert(),
                   )
                 }
               >
                 <img src="/shopping-cart.png" alt="" />
-                {itemInCart > 0 && (
-                  <span className="cart-counter">{itemInCart}</span>
+                {totalItem > 0 && (
+                  <span className="cart-counter">{totalItem}</span>
                 )}
               </button>
             </li>
@@ -159,15 +159,12 @@ function Header() {
             className="shoping-cart-button"
             onClick={() =>
               console.log(
-                "Test för att kolla funtion samt antal produkter: " +
-                  itemInCart,
+                "Test för att kolla funtion samt antal produkter: " + alert(),
               )
             }
           >
             <img src="/shopping-cart.png" alt="" />
-            {itemInCart > 0 && (
-              <span className="cart-counter">{itemInCart}</span>
-            )}
+            {totalItem > 0 && <span className="cart-counter">{totalItem}</span>}
           </button>
         </div>
       </nav>

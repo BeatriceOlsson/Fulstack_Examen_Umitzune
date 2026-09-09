@@ -9,6 +9,7 @@ import Profile from "./Pages/profile";
 import Links from "./Pages/links";
 //import DebugViewport from "./Components/Dev/debugViewport";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ShoppingCartProvider } from "./Provider/shopingCartProvider";
 
 function App() {
   return (
