@@ -15,15 +15,17 @@ function App() {
   return (
     <BrowserRouter>
       {/*<DebugViewport />*/}
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/" element={<CategoryPage />} />
-        <Route path="/category/:categoryName" element={<CategoryPage />} />
-        <Route path="/convent" element={<Convent />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/links" element={<Links />} />
-      </Routes>
+      <ShoppingCartProvider>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/" element={<CategoryPage />} />
+          <Route path="/category/:categoryName" element={<CategoryPage />} />
+          <Route path="/convent" element={<Convent />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/links" element={<Links />} />
+        </Routes>
+      </ShoppingCartProvider>
       <Footer />
     </BrowserRouter>
   );
