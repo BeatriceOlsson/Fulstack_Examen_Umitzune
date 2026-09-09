@@ -3,6 +3,10 @@ import "./App.css";
 import Footer from "./Components/Footer/footer";
 import Header from "./Components/Header/header";
 import Home from "./Pages/home";
+import CategoryPage from "./Pages/categoryPage";
+import Convent from "./Pages/convent";
+import Profile from "./Pages/profile";
+import Links from "./Pages/links";
 //import DebugViewport from "./Components/Dev/debugViewport";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -13,6 +17,11 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/" element={<CategoryPage />} />
+        <Route path="/category/:categoryName" element={<CategoryPage />} />
+        <Route path="/convent" element={<Convent />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/links" element={<Links />} />
       </Routes>
       <Footer />
     </BrowserRouter>

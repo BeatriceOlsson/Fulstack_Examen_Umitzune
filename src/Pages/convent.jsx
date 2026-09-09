@@ -1,7 +1,7 @@
 function Convent() {
   return (
     <>
-      <p>Hej</p>
+      <p>Hej, text för de olcka konvent</p>
     </>
   );
 }
