@@ -23,7 +23,7 @@ function Header() {
       <div className="header-img">
         <Link to={`/`}>
           <img
-            src="/dragon.png"
+            src="/umitzuneProfile.png"
             alt="Umi profilbild"
             className="header-image"
           />
@@ -33,7 +33,7 @@ function Header() {
         <div className="navigation-wrap" ref={desktopRef}>
           <ul>
             <li>
-              <a href="/">Hem</a>
+              <Link to={"/"}>Hem</Link>
             </li>
             <li className="nav-produckt">
               <button className="dropdown-button" onClick={openClows}>
@@ -57,22 +57,22 @@ function Header() {
                 <ul className="droppDown-meny-desk">
                   {categorys.slice(0, 10).map((kat) => (
                     <li key={kat}>
-                      <a href="{`/category/${kat}´}" onClick={closeDropDown}>
+                      <Link to={`/category/${kat}`} onClick={closeDropDown}>
                         {kat}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               )}
             </li>
             <li>
-              <a href="/eventt">Event</a>
+              <Link to={"/convent"}>Event</Link>
             </li>
             <li>
-              <a href="/ommig">Om mig</a>
+              <Link to={"/profile"}>Om mig</Link>
             </li>
             <li>
-              <a href="/länkar">Länkar</a>
+              <Link to={"/links"}>Länkar</Link>
             </li>
             <li>
               <button
@@ -103,7 +103,7 @@ function Header() {
           >
             <ul>
               <li>
-                <a href="/">Hem</a>
+                <Link to={`/`}>Hem</Link>
               </li>
               <li className="nav-produckt">
                 <button className="dropdown-button" onClick={openClows}>
@@ -127,22 +127,22 @@ function Header() {
                   <ul className="droppDown-meny-mobile">
                     {categorys.slice(0, 10).map((kat) => (
                       <li key={kat}>
-                        <a href="{`/category/${kat}´}" onClick={closeDropDown}>
+                        <Link to={`/category/${kat}`} onClick={closeDropDown}>
                           {kat}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
                 )}
               </li>
               <li>
-                <a href="/eventt">Event</a>
+                <Link to={"/convent"}>Event</Link>
               </li>
               <li>
-                <a href="/ommig">Om mig</a>
+                <Link to={"/profile"}>Om mig</Link>
               </li>
               <li>
-                <a href="/länkar">Länkar</a>
+                <Link to={"/links"}>Länkar</Link>
               </li>
               <li>
                 <button

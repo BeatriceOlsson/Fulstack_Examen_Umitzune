@@ -1,8 +1,8 @@
 function Profile() {
   return (
-    <>
-      <h1>Profilsidan visas</h1>
-    </>
+    <div>
+      <h1>Profilsidan visas här </h1>
+    </div>
   );
 }
 

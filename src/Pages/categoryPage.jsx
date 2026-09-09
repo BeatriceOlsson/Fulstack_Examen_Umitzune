@@ -1,8 +1,8 @@
 function CategoryPage() {
   return (
-    <>
+    <div>
       <p>Hej</p>
-    </>
+    </div>
   );
 }
 

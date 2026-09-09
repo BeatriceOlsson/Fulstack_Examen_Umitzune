@@ -9,16 +9,16 @@ function Footer() {
           <h2>Sidor</h2>
           <ul>
             <li>
-              <Link to="/">Hem</Link>
+              <Link to={"/"}>Hem</Link>
             </li>
             <li>
-              <Link href="/">Produkter</Link>
+              <Link to={"/convent"}>Event</Link>
             </li>
             <li>
-              <Link href="/">Om mig</Link>
+              <Link to={"/profile"}>Om mig</Link>
             </li>
             <li>
-              <Link href="/">Länkar</Link>
+              <Link to={"/links"}>Länkar</Link>
             </li>
           </ul>
         </div>
@@ -37,7 +37,7 @@ function Footer() {
 
         <Link to={`/`}>
           <img
-            src="/dragon.png"
+            src="/umitzuneProfile.png"
             alt="Umi profilbild"
             className="footer-image"
           />
@@ -56,7 +56,7 @@ function Footer() {
             />
           </a>
           <a
-            href="https://www.etsy.com/shop/umidraws"
+            href="https://umitzune.etsy.com"
             target="_blank"
             rel="noopener noreferrer"
           >
