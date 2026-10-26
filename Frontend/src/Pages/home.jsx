@@ -1,4 +1,4 @@
-import Banner from "../Components/Banner/banner";
+import Banner from "../Components/SmallerComponents/Banner/banner";
 import CategoryCard from "../Components/Category/categoryCard";
 import ProducktBox from "../Components/ProducktBox/producktBox";
 
