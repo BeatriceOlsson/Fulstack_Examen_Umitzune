@@ -1,4 +1,5 @@
 import useProduktFetch from "../../Hooks/useProduktFetch";
+import InnerProducktBox from "../SmallerComponents/InnerProducktBox/innerProducktBox";
 import "./producktBox.css";
 
 function ProducktBox({ limit = null, columns = 6, selectedCategory = null }) {
@@ -23,11 +24,7 @@ function ProducktBox({ limit = null, columns = 6, selectedCategory = null }) {
   return (
     <div className={`productBox-utter ${columnClass}`}>
       {productList.map((product) => (
-        <li key={product.id} className="productBox-inner">
-          <img src={product.images} alt="Produckt image" />
-          <h2>{product.title}</h2>
-          <h3>{product.price}</h3>
-        </li>
+        <InnerProducktBox product={product} />
       ))}
     </div>
   );

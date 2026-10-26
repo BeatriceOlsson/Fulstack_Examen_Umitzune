@@ -7,6 +7,7 @@ import CategoryPage from "./Pages/categoryPage";
 import Convent from "./Pages/convent";
 import Profile from "./Pages/profile";
 import Links from "./Pages/links";
+import ProducktDitail from "./Pages/producktDitail";
 //import DebugViewport from "./Components/Dev/debugViewport";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ShoppingCartProvider } from "./Provider/shopingCartProvider";
@@ -19,7 +20,7 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/" element={<CategoryPage />} />
+          <Route path="/category/:categoryName/:productTitel" element={<ProducktDitail />} />
           <Route path="/category/:categoryName" element={<CategoryPage />} />
           <Route path="/convent" element={<Convent />} />
           <Route path="/profile" element={<Profile />} />

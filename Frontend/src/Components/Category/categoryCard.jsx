@@ -1,5 +1,6 @@
 import useCategoryFetch from "../../Hooks/useCategoryFetch";
 import "./categoryCard.css";
+import InnerCategoryCard from "../SmallerComponents/InnerCategoryCard/innerCategoryCard";
 
 /*Höra med kund om hon kommer ha flera kategorier och om alla skall vara syndliga eller bara ett vis antal */
 function CategoryCard({ limit = null, columns = 6 }) {
@@ -18,11 +19,7 @@ function CategoryCard({ limit = null, columns = 6 }) {
     <div className="plasment-of-box">
       <div className={`category-box ${columnClass}`}>
         {categoryList.map((category) => (
-          <li key={category} className="category-inner-box">
-            {/*behöver rätta till med korekt bild när db är klart och categorier har börjats adera. */}
-            <img src="/Flower-Keychains.jpg" alt="Category" />
-            <h2>{category}</h2>
-          </li>
+          <InnerCategoryCard category={category} />
         ))}
       </div>
     </div>
