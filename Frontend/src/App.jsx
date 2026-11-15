@@ -11,21 +11,27 @@ import ProducktDitail from "./Pages/producktDitail";
 //import DebugViewport from "./Components/Dev/debugViewport";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ShoppingCartProvider } from "./Provider/shopingCartProvider";
+import ProductFetchProvider from "./Provider/produktFetchProvider";
 
 function App() {
   return (
     <BrowserRouter>
       {/*<DebugViewport />*/}
       <ShoppingCartProvider>
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/category/:categoryName/:productTitel" element={<ProducktDitail />} />
-          <Route path="/category/:categoryName" element={<CategoryPage />} />
-          <Route path="/convent" element={<Convent />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/links" element={<Links />} />
-        </Routes>
+        <ProductFetchProvider>
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/category/:categoryName/:id"
+              element={<ProducktDitail />}
+            />
+            <Route path="/category/:categoryName" element={<CategoryPage />} />
+            <Route path="/convent" element={<Convent />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/links" element={<Links />} />
+          </Routes>
+        </ProductFetchProvider>
       </ShoppingCartProvider>
       <Footer />
     </BrowserRouter>

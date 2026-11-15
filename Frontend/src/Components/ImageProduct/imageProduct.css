@@ -1,0 +1,130 @@
+.imgProduct {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imageBigBox {
+    max-width: min(100%, 40rem);
+    max-height: min(100%, 40rem);
+    margin: 0 auto;
+}
+
+.imageSmallBox {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.mainImage {
+    width: 30rem;
+    height: 30rem;
+    object-fit: cover;
+}
+
+.imageSmallBox button {
+    box-sizing: border-box;
+    flex: 0 0 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+.imageSmallBox button:hover {
+    background-color: rgba(253, 252, 252, 0.5);
+}
+.imageSmallBox button:active {
+    transform: scale(0.95);
+}
+
+.imageSmallBox button img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.allImagesSmallBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.smallImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25%;
+}
+
+.thumbnailButton {
+    box-sizing: border-box;
+    width: 5rem;
+    height: 5rem;
+    flex: 0 0 5rem;
+    padding: 3px;
+    border: 3px solid transparent;
+    border-radius: 25%;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.thumbnailButton:hover {
+    transform: scale(1.05);
+}
+
+.thumbnailButton.isActive {
+    border-color: #fff;
+}
+
+.thumbnailButton:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .imageBigBox {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        max-height: none;
+        align-items: stretch;
+    }
+
+    .imageSmallBox {
+        width: 100%;
+        min-width: 0;
+        align-items: center;
+    }
+
+    .mainImage {
+        flex: 1 1 0;
+        min-width: 0;
+        width: 0;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+    }
+
+    .imageSmallBox button {
+        flex-basis: 50px;
+    }
+
+    .imageSmallBox button:hover {
+        background-color: transparent;        
+    }
+    .imageSmallBox button:active {
+        transform: scale(0.95);
+    }
+}

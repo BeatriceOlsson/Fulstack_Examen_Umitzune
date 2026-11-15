@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function InnerProducktBox({ product }) {
   const categoryParam = encodeURIComponent(product.category);
-  const productPara = encodeURIComponent(product.title);
+  const productPara = encodeURIComponent(product.id);
 
   return (
     <>

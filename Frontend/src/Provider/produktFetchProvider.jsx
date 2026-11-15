@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { ProductContext } from "../Context/produktFetchContext";
 
-const useProduktFetch = () => {
+const ProductFetchProvider = ({ children }) => {
   const [products, setProducks] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +27,11 @@ const useProduktFetch = () => {
     }
     fetchData();
   }, []);
-  return { products, error, loading };
+  return (
+    <ProductContext.Provider value={{ products, error, loading }}>
+      {children}
+    </ProductContext.Provider>
+  );
 };
 
-export default useProduktFetch;
+export default ProductFetchProvider;

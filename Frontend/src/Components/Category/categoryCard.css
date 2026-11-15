@@ -28,7 +28,9 @@
 }
 
 .category-inner-box {
-    width: min(100%, 14rem);
+    /*width: min(100%, 14rem);*/
+    flex: 1 1 12rem;
+    max-width: 12rem;
     aspect-ratio: 1/1;
     flex-grow: 0;
     flex-shrink: 0;
