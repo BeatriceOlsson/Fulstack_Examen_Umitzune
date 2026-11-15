@@ -23,7 +23,7 @@ export function NumberOfProduct({ item }) {
         </button>
       </div>
       <button
-        className="productButton "
+        className="productButton"
         onClick={() => setQuantity(item, number)}
       >
         Lägg till i kundvagn
