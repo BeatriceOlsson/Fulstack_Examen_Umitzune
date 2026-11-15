@@ -1,4 +1,4 @@
-import useProduktFetch from "../../Hooks/useProduktFetch";
+import { useProduktFetch } from "../../Hooks/useProductFetch";
 import InnerProducktBox from "../SmallerComponents/InnerProducktBox/innerProducktBox";
 import "./producktBox.css";
 

@@ -3,9 +3,9 @@
   --secondary-color: rgb(192, 0, 0);
   --detail-color: rgb(222, 60, 60);
   --text-color: rgb(247, 179, 45);*/
-  --primary-color: yellow;
-  --secondary-color: lightgreen;
-  --detail-color: rgb(222, 60, 60);
+  --primary-color: rgb(241, 241, 233);
+  --secondary-color: rgb(135, 112, 219);
+  --detail-color: rgb(171, 101, 199);
   --text-color: black;
 }
 

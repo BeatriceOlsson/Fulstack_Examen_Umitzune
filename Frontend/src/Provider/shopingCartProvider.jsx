@@ -2,56 +2,36 @@ import { useCallback, useState } from "react";
 import { ShoppingCartContext } from "../Context/shopingCartContext";
 
 export function ShoppingCartProvider({ children }) {
-  const [shoppingCart, setShoppingCart] = useState({
-    cartItems: [],
-    totalPrice: 0,
-    totalItems: 0,
-  });
+  const [shoppingCart, setShoppingCart] = useState([]);
 
-  const addToCart = useCallback((item) => {
-    setShoppingCart((prevState) => ({
-      ...prevState,
-      cartItems: [...prevState.cartItems, item],
-      totalPrice: prevState.totalPrice + item.price,
-      totalItems: prevState.totalItems + 1,
-    }));
+  const setQuantity = useCallback((item, number) => {
+    setShoppingCart((prevState) => {
+      if (number <= 0) {
+        return prevState.filter((p) => p.id !== item.id);
+      }
+
+      const product = prevState.find((p) => p.id === item.id);
+
+      if (product) {
+        return prevState.map((p) =>
+          p.id === item.id ? { ...p, quantity: p.quantity + number } : p,
+        );
+      }
+
+      return [...prevState, { ...prevState.cartItems, quantity: number }];
+    });
   }, []);
 
-  const removeFromCart = useCallback((itemId) => {
-    const itemToRemove = shoppingCart.cartItems.find(
-      (item) => item.id === itemId,
-    );
-    if (!itemToRemove) return;
-
-    setShoppingCart((prevState) => ({
-      ...prevState,
-      cartItems: prevState.cartItems.filter((item) => item.id !== itemId),
-      totalPrice:
-        prevState.totalPrice -
-        (prevState.cartItems.find((item) => item.id === itemId)?.price || 0),
-      totalItems: prevState.totalItems - 1,
-    }));
-  }, []);
-
-  const totalCartItems = useCallback(() => {
-    return shoppingCart.cartItems([]);
-  }, [shoppingCart]);
-
-  const getTotalPrice = useCallback(() => {
-    return shoppingCart.totalPrice;
-  }, []);
-
-  const nuberOfItemsInCart = useCallback(() => {
-    return shoppingCart.totalItems;
+  const removeItem = useCallback((item) => {
+    setShoppingCart((prevState) => {
+      return prevState.filter((p) => p.id !== item.id);
+    });
   }, []);
 
   const data = {
     shoppingCart,
-    addToCart,
-    removeFromCart,
-    totalCartItems,
-    getTotalPrice,
-    nuberOfItemsInCart,
+    setQuantity,
+    removeItem,
   };
 
   return (

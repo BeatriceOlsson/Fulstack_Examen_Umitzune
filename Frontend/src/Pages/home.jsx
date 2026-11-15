@@ -7,7 +7,7 @@ function Home() {
     <>
       <Banner />
       <h2>Produkter</h2>
-      <ProducktBox limit={4} columns={6} />
+      <ProducktBox limit={7} columns={6} />
       <h2>Categori</h2>
       <CategoryCard limit={6} columns={3} />
       <Banner />
