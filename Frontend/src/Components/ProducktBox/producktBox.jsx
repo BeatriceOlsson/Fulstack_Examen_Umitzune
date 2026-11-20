@@ -24,7 +24,7 @@ function ProducktBox({ limit = null, columns = 6, selectedCategory = null }) {
   return (
     <div className={`productBox-utter ${columnClass}`}>
       {productList.map((product) => (
-        <InnerProducktBox product={product} />
+        <InnerProducktBox key={product.id} product={product} />
       ))}
     </div>
   );

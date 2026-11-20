@@ -4,17 +4,18 @@ import "./numberOfProduct.css";
 
 export function NumberOfProduct({ item }) {
   const { setQuantity, shoppingCart } = useShoppingCartProvider();
-  const [number, setNumber] = useState(1);
-
-  if (shoppingCart.find((p) => p.id === item.id)) {
-    const product = shoppingCart.find((p) => p.id === item.id);
-    setNumber(product.quantity);
-  }
+  const [number, setNumber] = useState(() => {
+    const existingNumber = shoppingCart.find((p) => p.id === item.id);
+    return existingNumber?.quantity ?? 1;
+  });
 
   return (
     <div className="addToCartBox">
       <div className="addProductBox">
-        <button className="productButton" onClick={() => setNumber(number - 1)}>
+        <button
+          className="productButton"
+          onClick={() => setNumber(Math.max(0, number - 1))}
+        >
           -
         </button>
         <h3>{number}</h3>
@@ -24,7 +25,9 @@ export function NumberOfProduct({ item }) {
       </div>
       <button
         className="productButton"
-        onClick={() => setQuantity(item, number)}
+        onClick={() => {
+          setQuantity(item, number);
+        }}
       >
         Lägg till i kundvagn
       </button>

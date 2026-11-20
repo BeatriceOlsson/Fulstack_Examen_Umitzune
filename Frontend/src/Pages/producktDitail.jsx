@@ -27,7 +27,7 @@ function ProducktDitail() {
         <h2>{product.title}</h2>
         <h2>Pris: {product.price} kr</h2>
         <div>
-          <NumberOfProduct />
+          <NumberOfProduct item={id} />
         </div>
         <h3>Produkt beskrivning</h3>
         <p>{product.description}</p>

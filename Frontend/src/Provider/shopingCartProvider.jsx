@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ShoppingCartContext } from "../Context/shopingCartContext";
 
 export function ShoppingCartProvider({ children }) {
@@ -14,11 +14,11 @@ export function ShoppingCartProvider({ children }) {
 
       if (product) {
         return prevState.map((p) =>
-          p.id === item.id ? { ...p, quantity: p.quantity + number } : p,
+          p.id === item.id ? { ...p, quantity: number } : p,
         );
       }
 
-      return [...prevState, { ...prevState.cartItems, quantity: number }];
+      return [...prevState, { ...item, quantity: number }];
     });
   }, []);
 
@@ -27,6 +27,10 @@ export function ShoppingCartProvider({ children }) {
       return prevState.filter((p) => p.id !== item.id);
     });
   }, []);
+
+  useEffect(() => {
+    console.log("Shopping cart updated:", shoppingCart);
+  }, [shoppingCart]);
 
   const data = {
     shoppingCart,
