@@ -4,27 +4,33 @@ import { ShoppingCartContext } from "../Context/shopingCartContext";
 export function ShoppingCartProvider({ children }) {
   const [shoppingCart, setShoppingCart] = useState([]);
 
-  const setQuantity = useCallback((item, number) => {
+  const setQuantity = useCallback((_id, number) => {
+    if (_id == null) {
+      console.error("Kan inte uppdatera varukorgen: produkten saknar id.", _id);
+      return;
+    }
+    const productId = String(_id);
+
     setShoppingCart((prevState) => {
       if (number <= 0) {
-        return prevState.filter((p) => p.id !== item.id);
+        return prevState.filter((p) => p._id !== productId);
       }
 
-      const product = prevState.find((p) => p.id === item.id);
+      const product = prevState.find((p) => p._id === productId);
 
       if (product) {
         return prevState.map((p) =>
-          p.id === item.id ? { ...p, quantity: number } : p,
+          p._id === _id ? { ...p, quantity: number } : p,
         );
       }
 
-      return [...prevState, { ...item, quantity: number }];
+      return [...prevState, { _id: productId, quantity: number }];
     });
   }, []);
 
-  const removeItem = useCallback((item) => {
+  const removeItem = useCallback((_id) => {
     setShoppingCart((prevState) => {
-      return prevState.filter((p) => p.id !== item.id);
+      return prevState.filter((p) => p._id !== _id);
     });
   }, []);
 

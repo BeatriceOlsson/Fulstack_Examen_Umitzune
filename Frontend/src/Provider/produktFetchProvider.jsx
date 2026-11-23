@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ProductContext } from "../Context/produktFetchContext";
+import CommunicateBackend from "../backendCommunication";
 
 const ProductFetchProvider = ({ children }) => {
   const [products, setProducks] = useState([]);
@@ -10,14 +11,9 @@ const ProductFetchProvider = ({ children }) => {
     async function fetchData() {
       try {
         setLoading(true);
-        const respons = await fetch("https://dummyjson.com/products");
+        const respons = await CommunicateBackend({ url: "/api/products" });
 
-        if (!respons.ok) {
-          throw new Error("Error, respons from network: " + respons.statusText);
-        }
-
-        const data = await respons.json();
-        setProducks(data.products);
+        setProducks(respons);
       } catch (err) {
         setError(err.message);
         console.error("Error status: " + err);

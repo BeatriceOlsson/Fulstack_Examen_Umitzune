@@ -2,12 +2,14 @@ import { useState } from "react";
 import { useShoppingCartProvider } from "../../../Hooks/useShoppingCartHook";
 import "./numberOfProduct.css";
 
-export function NumberOfProduct({ item }) {
+export function NumberOfProduct({ _id }) {
   const { setQuantity, shoppingCart } = useShoppingCartProvider();
   const [number, setNumber] = useState(() => {
-    const existingNumber = shoppingCart.find((p) => p.id === item.id);
+    const existingNumber = shoppingCart.find((p) => p._id === _id);
     return existingNumber?.quantity ?? 1;
   });
+
+  console.log("Product id: ", _id, "Quantity: ", number);
 
   return (
     <div className="addToCartBox">
@@ -26,7 +28,7 @@ export function NumberOfProduct({ item }) {
       <button
         className="productButton"
         onClick={() => {
-          setQuantity(item, number);
+          setQuantity(_id, number);
         }}
       >
         Lägg till i kundvagn

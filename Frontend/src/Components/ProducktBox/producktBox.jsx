@@ -15,7 +15,7 @@ function ProducktBox({ limit = null, columns = 6, selectedCategory = null }) {
 
   if (selectedCategory !== null) {
     productList = productList.filter(
-      (product) => product.category === selectedCategory,
+      (product) => product.categoryId === selectedCategory,
     );
   }
 
@@ -24,7 +24,7 @@ function ProducktBox({ limit = null, columns = 6, selectedCategory = null }) {
   return (
     <div className={`productBox-utter ${columnClass}`}>
       {productList.map((product) => (
-        <InnerProducktBox key={product.id} product={product} />
+        <InnerProducktBox key={product._id} product={product} />
       ))}
     </div>
   );
