@@ -109,21 +109,21 @@ Hämtar matchande produckt till id och kollar om produckt fins med matchande id.
 Kräver JWT: Nej\
 Admin: Nej\
 Data som krävs i request: {\
-    "_id": "Produckt id";
-}
+    &emsp;"_id": "Produckt id";\
+}\
 
 POST/api/products<br/>
 Sparar ny produckt i DB om categoriId matcahr ett existerande categori i DB. Kontrolerar även att datan som skickas fyller kraven angivet i productsSchemas.ts.\
 Kräver JWT: Nej, då JWS inte skappats\
 Admin: Nej\
 Data som krävs i request: {\
-    title: "Titeln för produckten";\
-    price: Priset för produckten;\
-    images: ["Array med Base64 data UIR text"];\
-    amount: Antal av produkten;\
-    specifications?: Valfri text om produkten och kan vara undifined;\
-    productInformation?: ["Produckt information som sparas som array och kan vara undefined"];\
-    categoryId: "Id till categori";\
+    &emsp;title: "Titeln för produckten";\
+    &emsp;price: Priset för produckten;\
+    &emsp;images: ["Array med Base64 data UIR text"];\
+    &emsp;amount: Antal av produkten;\
+    &emsp;specifications?: Valfri text om produkten och kan vara undifined;\
+    &emsp;productInformation?: ["Produckt information som sparas som array och kan vara undefined"];\
+    &emsp;categoryId: "Id till categori";\
 }\
 
 ### Category
@@ -138,6 +138,6 @@ Sparar ny categori om datan som skickas fyller alla kraven som anges i categorys
 Kräver JWT: Nej, då JWT inte skappats\
 Admin: Nej\
 Data som krävs i request: {\
-    name: "Categorins namn";\
-    image: "Bild som Base64 data UIR text";\
+    &emsp;name: "Categorins namn";\
+    &emsp;image: "Bild som Base64 data UIR text";\
 }\
