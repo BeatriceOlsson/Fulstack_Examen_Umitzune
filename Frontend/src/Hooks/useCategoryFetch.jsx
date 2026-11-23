@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CommunicateBackend from "../backendCommunication";
 
 const useCategoryFetch = () => {
   const [categorys, setCategorys] = useState([]);
@@ -7,16 +8,11 @@ const useCategoryFetch = () => {
   useEffect(() => {
     async function fetchCategorys() {
       try {
-        const respons = await fetch(
-          "https://dummyjson.com/products/category-list",
-        );
+        const respons = await CommunicateBackend({
+          url: "/api/categories",
+        });
 
-        if (!respons.ok) {
-          throw new Error("Error, respons from network: " + respons.statusText);
-        }
-
-        const data = await respons.json();
-        setCategorys(data);
+        setCategorys(respons);
       } catch (error) {
         setError(error.message);
         console.error("Error status: " + error);

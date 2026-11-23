@@ -19,7 +19,7 @@ function ProductImage({ product }) {
             <img src="/privius.png" alt="Föregående bild" />
           </button>
         </div>
-        <img src={currentImage} alt={product.titel} />
+        <img src={currentImage} alt={product.title} />
       </div>
       {images.length > 1 && (
         <div>

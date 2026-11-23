@@ -19,7 +19,7 @@ function CategoryCard({ limit = null, columns = 6 }) {
     <div className="plasment-of-box">
       <div className={`category-box ${columnClass}`}>
         {categoryList.map((category) => (
-          <InnerCategoryCard key={category} category={category} />
+          <InnerCategoryCard key={category._id} category={category} />
         ))}
       </div>
     </div>

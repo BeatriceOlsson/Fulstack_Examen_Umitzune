@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import Fastify from "fastify";
 import fastifyMongo from "@fastify/mongodb";
+import cors from "@fastify/cors";
 import { productsRouter } from "./routes/products.js"
 import { categoryRouter } from './routes/category.js';
 
@@ -18,6 +19,11 @@ const server = Fastify({
 server.register(fastifyMongo, {
     forceClose: true,
     url: process.env.MONGO_URI || "mongodb://localhost:27017/mydatabase"
+});
+
+//Tillåter kommunickation med front end
+await server.register(cors, {
+    origin: true
 });
 
 server.get("/", async () => {

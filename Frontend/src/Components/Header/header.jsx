@@ -56,9 +56,9 @@ function Header() {
               {dropDown && (
                 <ul className="droppDown-meny-desk">
                   {categorys.slice(0, 10).map((kat) => (
-                    <li key={kat}>
-                      <Link to={`/category/${kat}`} onClick={closeDropDown}>
-                        {kat}
+                    <li key={kat._id}>
+                      <Link to={`/category/${kat._id}`} onClick={closeDropDown}>
+                        {kat.name}
                       </Link>
                     </li>
                   ))}
@@ -126,9 +126,12 @@ function Header() {
                 {dropDown && (
                   <ul className="droppDown-meny-mobile">
                     {categorys.slice(0, 10).map((kat) => (
-                      <li key={kat}>
-                        <Link to={`/category/${kat}`} onClick={closeDropDown}>
-                          {kat}
+                      <li key={kat._id}>
+                        <Link
+                          to={`/category/${kat._id}`}
+                          onClick={closeDropDown}
+                        >
+                          {kat.name}
                         </Link>
                       </li>
                     ))}
