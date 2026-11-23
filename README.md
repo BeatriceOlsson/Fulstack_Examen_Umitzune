@@ -102,7 +102,7 @@ Vite skriver ut den lokala adressen i terminalen, vanligtvis `http://localhost:5
 GET/api/products<br/>
 Hämtar alla producket från DB vid anrop och skickar JSON datan vidare till front-end.\
 Kräver JWT: Nej\
-Admin: Nej\
+Admin: Nej
 
 GET/api/products/:_id<br/>
 Hämtar matchande produckt till id och kollar om produckt fins med matchande id.\
@@ -110,7 +110,7 @@ Kräver JWT: Nej\
 Admin: Nej\
 Data som krävs i request: {\
     &emsp;"_id": "Produckt id";\
-}\
+}
 
 POST/api/products<br/>
 Sparar ny produckt i DB om categoriId matcahr ett existerande categori i DB. Kontrolerar även att datan som skickas fyller kraven angivet i productsSchemas.ts.\
@@ -124,14 +124,14 @@ Data som krävs i request: {\
     &emsp;specifications?: Valfri text om produkten och kan vara undifined;\
     &emsp;productInformation?: ["Produckt information som sparas som array och kan vara undefined"];\
     &emsp;categoryId: "Id till categori";\
-}\
+}
 
 ### Category
 
 GET/api/categorys<br/>
 Hämmtar alla categorier från DB vid anrop och skickar det vidare till front-end.\
 Kräver JWT: Nej\
-Admin: Nej\
+Admin: Nej
 
 POST/api/categorys<br/>
 Sparar ny categori om datan som skickas fyller alla kraven som anges i categorysSchemas.ts\
@@ -140,4 +140,4 @@ Admin: Nej\
 Data som krävs i request: {\
     &emsp;name: "Categorins namn";\
     &emsp;image: "Bild som Base64 data UIR text";\
-}\
+}
